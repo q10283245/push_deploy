@@ -1,0 +1,9 @@
+/.idea
+/.vscode
+/vendor
+*.log
+.env
+.deploy_project
+.keys/
+.DS_Store
+*/.DS_Store

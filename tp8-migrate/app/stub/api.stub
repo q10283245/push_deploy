@@ -1,0 +1,54 @@
+import request from '@/utils/request'
+
+/**
+ * 获取{{ModelName}}列表
+ * @param {Object} params 查询参数
+ */
+export function get{{ModelName}}List(params) {
+  return request({
+    url: '/{{modelName}}',
+    method: 'get',
+    params
+  })
+}
+
+/**
+ * 获取{{ModelName}}详情
+ * @param {number} id 
+ */
+export function get{{ModelName}}Info(id) {
+  return request({
+    url: `/{{modelName}}/read/${id}`,
+    method: 'get'
+  })
+}
+
+/**
+ * 添加/编辑{{ModelName}}
+ * @param {Object} data 
+ */
+export function save{{ModelName}}(data) {
+  return request({
+    url: '/{{modelName}}/save',
+    method: 'post',
+    data
+  })
+}
+
+/**
+ * 删除{{ModelName}}
+ * @param {number} id 
+ */
+export function delete{{ModelName}}(id) {
+  return request({
+    url: `/{{modelName}}/del/${id}`,
+    method: 'get'
+  })
+}
+// 选项列表
+export function get{{ModelName}}option() {
+  return request({
+    url: `/app/{{modelName}}/option`,
+    method: 'get'
+  })
+}

@@ -1,0 +1,26 @@
+<?php
+
+namespace {{apiControllerNamespace}};
+
+use app\controller\api\ApiController;
+use {{serviceNamespace}}\{{ModelName}}Service;
+use {{modelNamespace}}\{{ModelName}}Model;
+use think\facade\Validate;
+
+/**
+ * {{ModelName}} API控制器
+ */
+class {{ModelName}}Controller extends ApiController
+{
+    /**
+     * @var {{ModelName}}Service
+     */
+    protected $service;
+
+    public function __construct(\app\Request $request)
+    {
+        parent::__construct($request);
+        $this->model=new {{ModelName}}Model();
+        $this->service = app()->make({{ModelName}}Service::class);
+    }
+} 

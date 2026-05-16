@@ -1,0 +1,1 @@
+import o from"./FormInfo-dd9e42ea.js";import{a as r,k as t}from"./vendor-6921b0fa.js";import"./index-e3fecf9d.js";import"./wang-editor-616c16bb.js";import"./config-53e58a86.js";const s={__name:"formInfo",setup(m){return(e,p)=>(r(),t(o))}};export{s as default};

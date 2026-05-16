@@ -1,0 +1,36 @@
+# 平台地址，支持写 https://deploy.wfsever.cn 或 https://deploy.wfsever.cn/admin
+API_BASE=https://deploy.wfsever.cn
+
+# 平台中的项目 key
+PROJECT_KEY=your_project_key
+
+# 私钥文件路径
+PRIVATE_KEY_FILE=.keys/deploy_private.pem
+
+# 构建输出压缩后的目标文件
+PACKAGE_FILE=dist/release.tar.gz
+
+# 可选：构建输出目录，脚本会把它打成 PACKAGE_FILE
+PACKAGE_SOURCE_DIR=dist
+
+# 可选：环境专属构建命令
+BUILD_COMMAND_TEST=
+BUILD_COMMAND_PROD=
+
+# 可选：通用构建命令
+BUILD_COMMAND=
+
+# 可选：限制允许发布的环境
+ALLOWED_ENVS=test,prod
+
+# 可选：默认环境
+DEFAULT_ENV=test
+
+# 可选：指定平台里的公钥 id
+KEY_ID=
+
+# 可选：请求超时，毫秒
+REQUEST_TIMEOUT=30000
+
+# 可选：跳过构建，只上传现成包
+SKIP_BUILD=false

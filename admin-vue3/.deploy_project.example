@@ -1,0 +1,29 @@
+# 平台地址
+API_BASE=https://deploy.wfsever.cn
+
+# 平台中的项目 key
+PROJECT_KEY=
+
+# 本地私钥文件
+PRIVATE_KEY_FILE=.keys/deploy_private.pem
+
+# 可选：平台返回的 key_id，初始化成功后会自动写入
+KEY_ID=
+
+# 打包文件输出位置，建议放在源码目录外的隐藏目录
+PACKAGE_FILE=.deploy/release.tar.gz
+
+# 打包源目录
+PACKAGE_SOURCE_DIR=dist
+
+# 可选：环境专属构建命令
+BUILD_COMMAND_TEST=
+BUILD_COMMAND_PROD=
+
+# 可选：通用构建命令，留空时会自动识别 package.json 里的 build 脚本
+BUILD_COMMAND=
+
+ALLOWED_ENVS=test,prod
+DEFAULT_ENV=test
+REQUEST_TIMEOUT=30000
+SKIP_BUILD=false

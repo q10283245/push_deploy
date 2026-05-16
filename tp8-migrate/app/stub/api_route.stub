@@ -1,0 +1,8 @@
+<?php
+// {{ModelName}} API 路由分组
+Route::group('{{ModelName}}', function () {
+    Route::get('/', '{{controllerPath}}.{{ModelName}}/index');
+    Route::get('read/:id', '{{controllerPath}}.{{ModelName}}/read');
+    Route::post('save', '{{controllerPath}}.{{ModelName}}/save');
+    Route::post('del/:id', '{{controllerPath}}.{{ModelName}}/del');
+})->name('{{tableComment}}'); 

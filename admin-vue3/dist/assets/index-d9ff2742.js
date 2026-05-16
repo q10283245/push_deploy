@@ -1,0 +1,1 @@
+import r from"./index-3c224888.js";import{a as o,k as t}from"./vendor-6921b0fa.js";import"./base_table_grid-0dad4a1a.js";import"./index-e3fecf9d.js";import"./wang-editor-616c16bb.js";import"./role-30d2441c.js";const d={__name:"index",setup(e){return(m,p)=>(o(),t(r))}};export{d as default};

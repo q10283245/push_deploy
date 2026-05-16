@@ -1,0 +1,18 @@
+<?php
+
+namespace {{serviceNamespace}};
+
+use {{modelNamespace}}\{{ModelName}}Model;
+use app\service\BaseService;
+
+/**
+ * {{ModelName}}服务类
+ */
+class {{ModelName}}Service extends BaseService
+{
+    public function __construct()
+    {
+        $this->model = app()->make({{ModelName}}Model::class);
+    }
+
+}

@@ -1,0 +1,230 @@
+<!-- eslint-disable vue/multi-word-component-names -->
+<template>
+  <div>
+    <!-- 搜索区域 -->
+    <el-card shadow="always" :body-style="{ padding: '20px' }">
+      <div slot="header">
+        <span>搜索条件</span>
+      </div>
+      <el-form
+        :model="SearchForm"
+        label-width="auto"
+        :inline="true"
+        size="small"
+      >
+        {{searchFormItems}}
+        <el-form-item>
+          <el-button type="primary" @click="SearchList">搜索</el-button>
+        </el-form-item>
+      </el-form>
+    </el-card>
+
+    <!-- 列表区域 -->
+    <el-card shadow="always" :body-style="{ padding: '20px' }">
+      <div slot="header">
+        <span>查询结果</span>
+      </div>
+      <vxe-grid v-bind="indexList" ref="grid" size="small">
+        <!-- 分页插槽 -->
+        <template #pager>
+          <vxe-pager
+            :layouts="[
+              'Sizes',
+              'PrevJump',
+              'PrevPage',
+              'Number',
+              'NextPage',
+              'NextJump',
+              'FullJump',
+              'Total',
+            ]"
+            :current-page="indexList.pagerConfig.currentPage"
+            :page-size="indexList.pagerConfig.pageSize"
+            :total="indexList.pagerConfig.total"
+            @page-change="handlePageChange"
+          >
+          </vxe-pager>
+        </template>
+
+        <!-- 工具栏插槽 -->
+        <template #toolbar_buttons>
+          <div style="padding-left: 9px">
+            <el-button
+              type="primary"
+              size="small"
+              icon="el-icon-plus"
+              @click="GetFormBuilder()"
+            >
+              新增
+            </el-button>
+          </div>
+        </template>
+
+        <!-- 操作列插槽 -->
+        <template #actions="{ row }">
+          <el-button
+            type="primary"
+            icon="el-icon-edit"
+            size="mini"
+            @click="GetFormBuilder(row.id)"
+          >
+            编辑
+          </el-button>
+          <el-button
+            type="danger"
+            icon="el-icon-delete"
+            size="mini"
+            @click="DeleteById(row.id)"
+          >
+            删除
+          </el-button>
+        </template>
+      </vxe-grid>
+    </el-card>
+  </div>
+</template>
+
+<script>
+// ✅ 这里是关键：用 {{apiPath}} 而不是 {{modelName}}
+import {
+  get{{ModelName}}List as SearchFun,
+  get{{ModelName}}Info,
+  save{{ModelName}},
+  delete{{ModelName}},
+} from "@/api/{{apiPath}}";
+{{componentImports}}
+
+export default {
+  components: {
+    {{componentRegistrations}}
+  },
+  methods: {
+    // 打开表单构建器（新增 / 编辑）
+    GetFormBuilder(id = 0) {
+      // ✅ 修正模板字符串：{id} -> ${id}
+      this.$modalForm(`{{modelName}}/form/${id}`).then(() => {
+        // 提交成功后的回调，比如刷新列表
+        this.SearchList();
+      });
+    },
+    // 根据 ID 删除记录
+    DeleteById(id) {
+      this.$confirm("确认删除该记录吗？", "提示", {
+        type: "warning",
+      }).then(() => {
+        // ✅ 这里原来写的是 delete{{ModelName}}(row.id)，row 没定义
+        delete{{modelName}}(id).then((res) => {
+          this.$message.success(res.msg);
+          this.SearchList();
+        });
+      });
+    },
+    // 加载数据列表
+    SearchList() {
+      SearchFun(this.SearchForm).then((res) => {
+        this.indexList.data = res.data.list;
+        // 这里按你的后端返回来，如果是 count 就改成 res.data.count
+        this.indexList.pagerConfig.total = res.data.total;
+      });
+    },
+    // 分页改变（这个方法你可以在这里补上逻辑）
+    handlePageChange({ currentPage, pageSize }) {
+      this.indexList.pagerConfig.currentPage = currentPage;
+      this.indexList.pagerConfig.pageSize = pageSize;
+      this.SearchForm.page = currentPage;
+      this.SearchForm.limit = pageSize;
+      this.SearchList();
+    },
+  },
+  mounted() {
+    this.SearchList();
+  },
+  data() {
+    return {
+      // 搜索表单
+      SearchForm: {
+        page: 1,
+        limit: 20,
+        keyword: "",
+        {{searchFormFields}}
+      },
+      // 列表配置
+      indexList: {
+        border: true,
+        resizable: true,
+        showOverflow: true,
+        keepSource: true,
+        height: 600,
+        printConfig: {},
+        importConfig: {},
+        exportConfig: {},
+        checkboxConfig: {
+          reserve: true,
+          highlight: true,
+          range: true,
+        },
+        pagerConfig: {
+          // 分页配置
+          total: 0,
+          currentPage: 1,
+          perfect: true,
+          pageSize: 20,
+        },
+        editConfig: {
+          // 编辑配置
+          trigger: "manual",
+          mode: "row", // 编辑模式
+          showStatus: true, // 显示状态
+        },
+        align: "center",
+        toolbarConfig: {
+          slots: {
+            // 自定义工具栏模板
+            buttons: "toolbar_buttons",
+          },
+          perfect: true,
+          refresh: {
+            // 刷新按钮
+            query: () => {
+              this.SearchList();
+            },
+            icon: "el-icon-refresh-right",
+          },
+          export: {
+            // 导出按钮
+            icon: "el-icon-download",
+          },
+          print: {
+            // 打印按钮
+            icon: "el-icon-printer",
+          },
+          zoom: {
+            // 缩放按钮
+            iconIn: "el-icon-full-screen",
+            iconOut: "el-icon-full-screen",
+          },
+          custom: {
+            // 自定义列按钮
+            icon: "el-icon-menu",
+          },
+        },
+        columns: [
+          {{tableColumns}}
+        ],
+        data: [],
+      },
+    };
+  },
+};
+</script>
+
+<style scoped>
+/* scoped 让 style 样式 局部生效 */
+main {
+  padding: 0;
+}
+
+header {
+  padding: 0;
+}
+</style>

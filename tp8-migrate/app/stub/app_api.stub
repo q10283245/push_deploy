@@ -1,0 +1,42 @@
+import request from '@/utils/request'
+
+// 获取列表
+export function get{{ModelName}}List(params) {
+  return request({
+    url: '/app/{{modelName}}',
+    method: 'get',
+    params
+  })
+}
+
+// 获取详情
+export function get{{ModelName}}Info(id) {
+  return request({
+    url: `/app/{{modelName}}/read/${id}`,
+    method: 'get'
+  })
+}
+
+// 保存数据
+export function save{{ModelName}}(data) {
+  return request({
+    url: '/app/{{modelName}}/save',
+    method: 'post',
+    data
+  })
+}
+
+// 删除数据
+export function delete{{ModelName}}(id) {
+  return request({
+    url: `/app/{{modelName}}/del/${id}`,
+    method: 'post'
+  })
+}
+// 选项列表
+export function get{{ModelName}}option() {
+  return request({
+    url: `/app/{{modelName}}/option`,
+    method: 'get'
+  })
+}

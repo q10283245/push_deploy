@@ -1,0 +1,1 @@
+import{h as e}from"./index-e3fecf9d.js";function u(){return e({url:"/system/menu/self",method:"get"})}function s(){return e({url:"/system/menu/option",method:"get"})}function r(t){return e({url:`/system/menu/del/${t}`,method:"get"})}export{s as a,r as d,u as g};

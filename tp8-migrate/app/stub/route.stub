@@ -1,0 +1,10 @@
+<?php
+// {{ModelName}} 路由分组
+Route::group('{{modelName}}', function () {
+    Route::get('/', '{{controllerPath}}.{{ModelName}}/index')->name("获取列表");
+    Route::get('read/:id', '{{controllerPath}}.{{ModelName}}/read')->name("获取详情");
+    Route::post('save', '{{controllerPath}}.{{ModelName}}/save')->name("编辑保存");
+    Route::get('del/:id', '{{controllerPath}}.{{ModelName}}/del')->name("删除");
+    Route::get('option', '{{controllerPath}}.{{ModelName}}/options')->name("获取选项");
+    Route::get('form/[:id]', '{{controllerPath}}.{{ModelName}}/GetForm')->name("获取选项");
+})->name('{{tableComment}}');

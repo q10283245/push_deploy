@@ -1,0 +1,43 @@
+<?php
+
+namespace app\controller\app\{{namespace}};
+
+use app\BaseAppController;
+use app\model\BaseModel;
+use app\service\{{namespace}}\{{ModelName}}Service;
+use think\facade\Validate;
+
+class {{ModelName}}Controller extends BaseAppController
+{
+    protected $service;
+
+     public function __construct(Request $request)
+      {
+          $this->model=new {{ModelName}}Model();
+          parent::__construct($request);
+          $this->service = new {{ModelName}}Service();
+      }
+
+      /**
+       * 编辑/新增数据前置处理器
+       * @param $data
+       * @return mixed
+       */
+      public function beforeSave($data)
+      {
+          unset($data['username']);
+          unset($data['supplier_sn']);
+          return $data;
+      }
+
+      /**
+       * 编辑/新增数据后置处理器
+       * @param BaseModel $Info
+       * @return BaseModel
+       */
+      public function afterSave(BaseModel $Info)
+      {
+          return $Info;
+      }
+
+} 
